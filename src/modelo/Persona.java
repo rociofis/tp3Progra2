@@ -1,4 +1,4 @@
-package modelo;
+/*package modelo;
 
 
     public class Persona {
@@ -53,4 +53,60 @@ package modelo;
             return (this.dni != null) ? this.dni.hashCode() : 0;
         }
     }
+*/
 
+package modelo;
+
+public class Persona<T> {
+    private final T dni;
+    private final String nombre;
+
+    public Persona(T dni, String nombre) {
+        this.dni = dni;
+        this.nombre = nombre;
+    }
+
+    public T getDni() {
+        T dni1 = dni;
+        return dni1;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (DNI: " + dni + ")";
+    }
+
+    public boolean equalsPersona(Persona<T> p) {
+        if (p == null) return false;
+        if (this == p) return true;
+
+        // null-safe comparison
+        if (dni != null) {
+            return dni.equals(p.dni);
+        } else {
+            return p.dni == null;
+        }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Persona<?> other)) return false;
+
+        if (dni != null) {
+            return dni.equals(other.dni);
+        } else {
+            return other.dni == null;
+        }
+    }
+
+
+    @Override
+    public int hashCode() {
+        return (dni != null) ? dni.hashCode() : 0;
+    }
+}
