@@ -141,3 +141,16 @@ public class Main {
         }
     }
 }
+/*
+¿Cómo hacer para que el grafo sea dirigido?
+
+Para que el grafo sea dirigido, solo hay que dejar "nodoOrigen.agregarVecino(nodoDestino); para que solamente vaya del origen al destino
+Actualmente agrega la conexión en ambos sentidos (es no dirigido). Para hacerlo dirigido, simplemente eliminaría la línea que agrega la conexión de vuelta
+
+
+¿Se puede recorrer igual?
+
+Sí, se puede recorrer exactamente igual. Los algoritmos BFS y DFS funcionan perfectamente en grafos dirigidos,a excepción de el algoritmo de PRIM.
+No requieren ningún cambio, ya que simplemente siguen las aristas (vecinos) disponibles desde cada nodo.
+En un grafo dirigido, solo seguirán las 'flechas' (las conexiones de un solo sentido).
+ */
