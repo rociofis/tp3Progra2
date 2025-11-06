@@ -370,4 +370,38 @@ public class Grafo<K, V> implements IGrafo<K, V> {
         if (actual != null) camino.addFirst(origen);
         return camino;
     }
+    // =============== ALGORITMO DE PRIM ==================
+    public Map<K, K> prim(K origen) {
+        Map<K, Integer> costo = new HashMap<>();
+        Map<K, K> padre = new HashMap<>();
+        Set<K> visitados = new HashSet<>();
+
+        for (K nodo : nodos.keySet()) {
+            costo.put(nodo, Integer.MAX_VALUE);
+        }
+        costo.put(origen, 0);
+
+        while (visitados.size() < nodos.size()) {
+            K actual = null;
+            for (K nodo : nodos.keySet()) {
+                if (!visitados.contains(nodo) &&
+                        (actual == null || costo.get(nodo) < costo.get(actual))) {
+                    actual = nodo;
+                }
+            }
+
+            visitados.add(actual);
+
+            for (Map.Entry<K, Integer> vecino : pesos.getOrDefault(actual, Collections.emptyMap()).entrySet()) {
+                K destino = vecino.getKey();
+                int peso = vecino.getValue();
+
+                if (!visitados.contains(destino) && peso < costo.get(destino)) {
+                    costo.put(destino, peso);
+                    padre.put(destino, actual);
+                }
+            }
+        }
+        return padre; // Devuelve el árbol de expansión mínima
+    }
 }

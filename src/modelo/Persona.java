@@ -1,5 +1,4 @@
-/*package modelo;
-
+package modelo;
 
     public class Persona {
 
@@ -53,8 +52,9 @@
             return (this.dni != null) ? this.dni.hashCode() : 0;
         }
     }
-*/
 
+
+/*
 package modelo;
 
 public class Persona<T> {
@@ -110,3 +110,4 @@ public class Persona<T> {
         return (dni != null) ? dni.hashCode() : 0;
     }
 }
+*/

@@ -68,10 +68,10 @@ public class Main {
         Grafo<Integer, Persona> grafoDePersonas = new Grafo<>();
 
         // 3. Agregar Nodos (Clave = DNI, Valor = Persona)
-        grafoDePersonas.agregarNodo((Integer) p1.getDni(), p1);
-        grafoDePersonas.agregarNodo((Integer) p2.getDni(), p2);
-        grafoDePersonas.agregarNodo((Integer) p3.getDni(), p3);
-        grafoDePersonas.agregarNodo((Integer) p4.getDni(), p4);
+        grafoDePersonas.agregarNodo(p1.getDni(), p1);
+        grafoDePersonas.agregarNodo(p2.getDni(), p2);
+        grafoDePersonas.agregarNodo(p3.getDni(), p3);
+        grafoDePersonas.agregarNodo(p4.getDni(), p4);
 
         // Agregar un nodo duplicado (no debería hacer nada)
         grafoDePersonas.agregarNodo(111, p1);
@@ -113,6 +113,31 @@ public class Main {
             } else {
                 System.out.println("111 -> " + destino + " (" + etiqueta + ") = " + d);
             }
+        }
+
+        // 6. Ejecutar Prim desde Ana (111)
+        System.out.println("\n--- Árbol de Expansión Mínima (MST) con Prim desde 111 ---");
+        Map<Integer, Integer> mst = grafoDePersonas.prim(111);
+
+        // Mostrar el árbol de expansión mínima
+        for (Map.Entry<Integer, Integer> entry : mst.entrySet()) {
+            Integer destino = entry.getKey();
+            Integer padre = entry.getValue();
+            String etiquetaDestino = switch (destino) {
+                case 111 -> "Ana";
+                case 222 -> "Beto";
+                case 333 -> "Carla";
+                case 444 -> "David";
+                default -> destino.toString();
+            };
+            String etiquetaPadre = switch (padre) {
+                case 111 -> "Ana";
+                case 222 -> "Beto";
+                case 333 -> "Carla";
+                case 444 -> "David";
+                default -> padre.toString();
+            };
+            System.out.println(destino + " " + etiquetaDestino + " -> " + padre + " " + etiquetaPadre);
         }
     }
 }
